@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Robbie's Book">
+<meta name="theme-color" content="#3f5446">
+<title>Robbie: The Beginning · Review</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233f5446'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f7f4ee' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A proof sheet on a reading table: the page leads, the review controls sit under the thumb. */
+:root{--bg:#efebe3;--paper:#f7f4ee;--ink:#2a2622;--soft:#7c736a;--line:#ddd6ca;--card:#fbf9f5;--act:#3f5446;--actbg:#e3ebe5;--love:#a0522d;--lovebg:#f6e6dc;--warn:#8a5a1c;--warnbg:#fbf1df;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + var(--safe-b))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* gate */
+.gate{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--act);color:#f3efe6}
+.gate form{width:100%;max-width:380px}
+.gate h1{font:300 44px/1.05 "Cormorant Garamond",serif;margin:0 0 6px}
+.gate p{margin:0 0 22px;color:#cfd8d1}
+.gate label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#cfd8d1;margin:18px 0 8px}
+.gate input{width:100%;font-size:18px;padding:14px;border-radius:12px;border:0;background:#f7f4ee;color:#2a2622}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{flex:1 1 30%;min-height:52px;border-radius:12px;border:1px solid #7f9585;background:transparent;color:#f3efe6;font-size:17px;font-weight:500}
+.who button[aria-pressed=true]{background:#f7f4ee;color:#2a2622;border-color:#f7f4ee}
+.gate .go{width:100%;margin-top:26px;min-height:56px;border-radius:14px;border:0;background:#f7f4ee;color:#2a2622;font-size:18px;font-weight:600}
+.gate .err{color:#ffd9b0;margin-top:12px;min-height:1.5em}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 6px) 10px 6px;display:flex;align-items:center;gap:6px}
+.ttl{flex:1;display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;padding:2px 4px;text-align:left;min-height:44px;justify-content:center}
+.ttl b{font:400 19px/1.1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ttl small{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ib{min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:0 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.ib[aria-pressed=true]{background:var(--actbg);border-color:var(--act);color:var(--act)}
+.prog{height:3px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--act);width:0;transition:width .3s}
+
+/* book */
+.stage{max-width:1240px;margin:0 auto;padding:8px 0 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;justify-content:center;padding:0 10px}
+.sp{display:flex;width:100%;max-width:min(100%,calc((100svh - 250px) * 2));box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 30px -12px rgba(0,0,0,.28);border-radius:2px;overflow:hidden;background:#3a3733}
+.sp.single{max-width:min(100%,calc(100svh - 250px))}
+.pg{position:relative;flex:1 1 0;aspect-ratio:1;background:var(--paper);overflow:hidden;container-type:inline-size;color:#2a2622}
+.sp:not(.single) .pg+.pg{box-shadow:inset 8px 0 12px -10px rgba(0,0,0,.35)}
+.pg.empty{background:transparent}
+.fr{position:absolute;overflow:hidden;background:#ddd6ca}
+.fr img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+.fr.miss{background:#e9e2d4;border:1px dashed #b9ab92;display:flex;align-items:center;justify-content:center;text-align:center;padding:4%}
+.fr.miss .mk{display:block;font:600 1.6cqw/1.4 "Instrument Sans",sans-serif;letter-spacing:.2em;color:#8a5a1c}
+.fr.miss .mb{display:block;font:italic 400 2.2cqw/1.35 "EB Garamond",serif;color:#5d5348;margin-top:.8cqw}
+.tx{position:absolute;white-space:pre;line-height:1}
+.rc{position:absolute}
+.pnum{position:absolute;bottom:1.6cqw;font:500 1.6cqw "Instrument Sans";color:#b5ada2}
+.badge{position:absolute;top:2cqw;right:2cqw;font:600 2.6cqw/1 "Instrument Sans";padding:1cqw 1.6cqw;border-radius:9cqw;background:rgba(255,255,255,.92);z-index:3}
+.badge.love{color:var(--love)}.badge.good{color:var(--act)}.badge.change{color:var(--warn)}
+.hint{text-align:center;color:var(--soft);font-size:12.5px;margin:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* panel */
+.panel{max-width:720px;margin:0 auto;padding:0 12px 24px}
+.panel section>.card:first-child{margin-top:8px;padding:10px 12px}
+.panel section>.card:first-child h3{margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 8px;font:500 13px/1.3 "Instrument Sans";color:var(--soft);letter-spacing:.02em}
+.cap{font:400 19px/1.45 "EB Garamond",Georgia,serif;white-space:pre-line;margin:0}
+.cap.empty{color:var(--soft);font-style:italic;font-size:17px}
+.dl{font:600 11px/1.4 "Instrument Sans";color:var(--soft);margin:0 0 6px;letter-spacing:.12em;text-transform:uppercase}
+.marks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mark{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;padding:6px 4px}
+.mark span{font-size:22px;line-height:1}
+.mark[data-v=love][aria-pressed=true]{background:var(--lovebg);border-color:var(--love);color:var(--love)}
+.mark[data-v=good][aria-pressed=true]{background:var(--actbg);border-color:var(--act);color:var(--act)}
+.mark[data-v=change][aria-pressed=true]{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.others{font-size:13px;color:var(--soft);margin-top:8px}
+textarea,input[type=text],input[type=number]{width:100%;font-size:17px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--act);color:#fff;font-weight:600;font-size:16px}
+.btn.ghost{background:var(--actbg);color:var(--act)}
+.btn:disabled{opacity:.5}
+.muted{color:var(--soft);font-size:14px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:12px;border:2px solid transparent;padding:0;overflow:hidden;background:var(--line);position:relative}
+.thumbs button[aria-pressed=true]{border-color:var(--act)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .tag{position:absolute;left:3px;bottom:3px;background:rgba(255,255,255,.92);color:#2a2622;font-size:10px;font-weight:600;padding:1px 5px;border-radius:5px}
+.q{margin:0 0 14px}.q p{margin:0 0 6px;font-weight:500}
+.note{border-top:1px solid var(--line);padding:10px 0}
+.note:first-child{border-top:0}
+.note .meta{font-size:12px;color:var(--soft)}
+.note .reply{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--actbg);font-size:14px}
+.status{font-size:12px;font-weight:600;color:var(--act)}
+details summary{cursor:pointer;min-height:36px;font-weight:500;display:flex;align-items:center}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:8px 10px calc(8px + var(--safe-b));display:flex;gap:8px;align-items:center}
+.bar .ib{height:52px;min-width:52px;font-size:20px;border-radius:14px}
+.bar .nx{flex:1;height:52px;border-radius:14px;border:0;background:var(--act);color:#fff;font-weight:600;font-size:15px;line-height:1.15}
+.bar .nx small{display:block;font-weight:400;font-size:12px;opacity:.85}
+
+/* sheets */
+.drawer{position:fixed;inset:0;z-index:40;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.drawer .sheet{position:absolute;left:0;right:0;bottom:0;max-height:90svh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);border-radius:20px 20px 0 0;padding:10px 16px calc(20px + var(--safe-b))}
+.drawer .grab{width:40px;height:5px;border-radius:3px;background:#c9c1b4;margin:0 auto 10px}
+.drawer h2{font:400 28px/1.1 "Cormorant Garamond",serif;margin:4px 0 12px}
+.sec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;min-height:60px}
+.sec .nm{flex:1}
+.sec .nm b{display:block;font:500 17px/1.25 "Instrument Sans"}
+.sec .nm small{color:var(--soft);font-size:13px}
+.ring{width:38px;height:38px;flex:none}
+.big{width:100%;max-height:56svh;object-fit:contain;border-radius:12px;background:#111;display:block}
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--safe-b));transform:translateX(-50%);z-index:50;background:#2a2622;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.covers{display:grid;gap:16px}
+.cv{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
+.cv .pg{width:100%;border-radius:2px;box-shadow:0 12px 30px -12px rgba(0,0,0,.28)}
+.cv h3{font:400 22px/1.2 "Cormorant Garamond",serif;margin:12px 0 4px}
+.cv p{margin:0 0 10px;font-size:15px}
+.jump{display:flex;gap:8px}
+.jump input{font-size:22px;text-align:center}
+@media (min-width:900px){.covers{grid-template-columns:repeat(3,1fr)}.panel{max-width:860px}}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="gateForm" autocomplete="on">
+    <h1>Robbie:<br>The Beginning</h1>
+    <p>The family review copy of Robbie's first-year book.</p>
+    <label for="pass">Family passcode</label>
+    <input id="pass" name="password" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <label>Who's reviewing?</label>
+    <div class="who" id="who">
+      <button type="button" data-n="Emily">Emily</button>
+      <button type="button" data-n="Joe">Joe</button>
+      <button type="button" data-n="other">Someone else</button>
+    </div>
+    <input id="otherName" type="text" placeholder="Your name" hidden style="margin-top:8px">
+    <button class="go" type="submit" id="goBtn">Open the book</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header>
+  <button class="ttl" id="bSec" aria-label="Sections"><b id="secName">Robbie: The Beginning</b><small id="sub">Loading…</small></button>
+  <button class="ib" id="bJump" aria-label="Go to a page">Page #</button>
+  <button class="ib" id="bSpread" aria-pressed="false" title="Show facing pages">Spread</button>
+</header>
+<div class="prog"><i id="progBar"></i></div>
+<div class="stage"><div class="track" id="track" aria-label="Book pages"></div></div>
+<p class="hint" id="hint">Swipe for the next page · tap a photo to see it large</p>
+<main class="panel" id="panel"></main>
+<nav class="bar">
+  <button class="ib" id="bPrev" aria-label="Previous page">‹</button>
+  <button class="nx" id="bNextUn">Next page to review<small id="leftCount"></small></button>
+  <button class="ib" id="bNext" aria-label="Next page">›</button>
+</nav>
+</div>
+
+<div class="drawer" id="dSec"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div><h2>Sections</h2>
+  <p class="muted" style="margin-top:-6px">Review one section at a time. The ring fills as you mark pages.</p>
+  <div id="secList"></div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="covers">See the 3 cover options</button><button class="btn ghost" data-act="howto">How to review</button></div>
+</div></div>
+<div class="drawer" id="dJump"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div><h2>Go to page</h2>
+  <form class="jump" id="jumpForm"><input id="jumpIn" type="number" inputmode="numeric" pattern="[0-9]*" min="1" placeholder="1–158" aria-label="Page number"><button class="btn" type="submit">Go</button></form>
+  <p class="muted" id="jumpErr"></p>
+</div></div>
+<div class="drawer" id="dCovers"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div><h2>Pick a cover</h2><p class="muted" style="margin-top:-6px">Three directions. Tap the one you like.</p><div class="covers" id="coverList"></div><div class="row" style="margin-top:14px"><button class="btn ghost" data-close>Done</button></div></div></div>
+<div class="drawer" id="dPhoto"><div class="scrim" data-close></div><div class="sheet" id="photoSheet"></div></div>
+<div class="drawer" id="dHow"><div class="scrim" data-close></div><div class="sheet"><div class="grab"></div><h2>How to review</h2>
+  <ol style="padding-left:20px;margin:0 0 12px">
+    <li><b>Open a section</b> by tapping the title at the top.</li>
+    <li><b>Mark each page</b>: <i>Love it</i>, <i>Looks good</i> or <i>Needs a change</i>. <i>Needs a change</i> opens a note box.</li>
+    <li><b>Tap a photo</b> to see it large, swap in another choice, or leave a note on just that photo.</li>
+    <li><b>Talk instead of typing</b>: tap the microphone on your keyboard while a note box is open.</li>
+    <li><b>Next page to review</b> at the bottom skips straight to the next page you haven't marked.</li>
+  </ol>
+  <p class="muted">Everything saves as you go. You can stop and come back any time; this phone remembers where you were.</p>
+  <button class="btn" data-close>Got it</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const API = 'https://lnbdugpgryrtbuiuacxy.supabase.co/functions/v1/review';
+const S = {book:null, photos:{}, urls:{}, spread:false, idx:0, notes:[], marks:{}, swaps:{}, who:null, pass:null, sel:null};
+const T = 11;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONT = {'EBG':['EB Garamond',400,'normal'],'ISans':['Instrument Sans',400,'normal'],'CG':['Cormorant Garamond',400,'normal'],'EBG-I':['EB Garamond',400,'italic'],'EBG-M':['EB Garamond',500,'normal'],'CG-L':['Cormorant Garamond',300,'normal'],'CG-LI':['Cormorant Garamond',300,'italic'],'ISans-M':['Instrument Sans',500,'normal']};
+const pct = v => (v / T * 100) + '%';
+const local = {get(k,d){try{return JSON.parse(localStorage.getItem(k)) ?? d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MARK = {love:['♥','Love it'], good:['✓','Looks good'], change:['✎','Needs a change']};
+
+async function call(op, extra={}){
+  const r = await fetch(API, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({pass:S.pass, op}, extra))});
+  const j = await r.json().catch(()=>({error:'network'}));
+  if(!r.ok || j.error) throw Object.assign(new Error(j.error||('error '+r.status)), {status:r.status});
+  return j;
+}
+const url = k => S.urls[k] || '';
+
+// ------------------------------------------------------------ rendering (same geometry as the print files)
+function cropRect(w,h,fw,fh,fx,fy){const A=fw/fh;let cw,ch;if(w/h>A){ch=h;cw=h*A}else{cw=w;ch=w/A}let cx=Math.min(Math.max(fx*w-cw/2,0),w-cw),cy=Math.min(Math.max(fy*h-ch/2,0),h-ch);return[cx,cy,cw,ch]}
+function frameHTML(pg, it){
+  const st0 = `left:${pct(it.f[0])};top:${pct(it.f[1])};width:${pct(it.f[2])};height:${pct(it.f[3])}`;
+  if(!it.key){ const [a,b] = String(it.missing||'PHOTO NEEDED').split('\n');
+    return `<div class="fr miss" style="${st0}"><div><span class="mk">${esc(a)}</span>${b?`<span class="mb">${esc(b)}</span>`:''}</div></div>`; }
+  const key = S.swaps[pg.id+'|'+it.s] || it.key;
+  const ph = S.photos[key] || {w:it.wh[0],h:it.wh[1]};
+  let f = it.f, c = it.c, wh = it.wh;
+  if (key !== it.key){ wh=[ph.w,ph.h]; c = cropRect(ph.w,ph.h,f[2],f[3],ph.focal?.[0]??.5,ph.focal?.[1]??.42); }
+  const im = `width:${wh[0]/c[2]*100}%;height:${wh[1]/c[3]*100}%;left:${-c[0]/c[2]*100}%;top:${-c[1]/c[3]*100}%`;
+  return `<div class="fr" data-page="${esc(pg.id)}" data-slot="${it.s}" style="${st0}"><img loading="lazy" decoding="async" alt="" src="${esc(url(key))}" style="${im}"></div>`;
+}
+function spreadFrame(pg, it){ const off = pg.half==='R' ? T : 0; return frameHTML(pg, Object.assign({}, it, {f:[it.full[0]-off,it.full[1],it.full[2],it.full[3]]})); }
+function textHTML(it){
+  const [fam,wt,sty] = FONT[it.font] || FONT.EBG;
+  const top = it.y - it.size/72*0.86, fs = `calc(${it.size}/792*100cqw)`;
+  const ls = it.tr ? `letter-spacing:calc(${it.tr}/792*100cqw);` : '';
+  const pos = (it.align==='center'||it.align==='right') && it.w ? `left:${pct(it.x)};width:${pct(it.w)};text-align:${it.align}` : `left:${pct(it.x)}`;
+  const ft = it.feat && it.feat.includes('lnum') ? 'font-variant-numeric:lining-nums;' : '';
+  return `<div class="tx" style="${pos};top:${pct(top)};${ft}font-family:'${fam}';font-weight:${wt};font-style:${sty};font-size:${fs};${ls}color:${esc(it.color)}">${esc(it.t)}</div>`;
+}
+function rectHTML(it){
+  const tex = it.texture==='linen' ? 'background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);' : '';
+  return `<div class="rc" style="left:${pct(it.x)};top:${pct(it.y)};width:${pct(it.w)};height:${pct(it.h)};background-color:${esc(it.color)};${tex}"></div>`;
+}
+function itemsHTML(pg, items){ return items.map(it => it.k==='p' ? (it.full ? spreadFrame(pg,it) : frameHTML(pg,it)) : it.k==='r' ? rectHTML(it) : textHTML(it)).join(''); }
+function myMark(pid){ return S.marks[pid+'__'+S.who]?.mark; }
+function pageHTML(pg){
+  if(!pg) return '<div class="pg empty"></div>';
+  const m = myMark(pg.id);
+  const badge = m ? `<span class="badge ${m}">${MARK[m][0]} ${esc(MARK[m][1])}</span>` : '';
+  return `<div class="pg ${pg.side}" data-n="${pg.n}">${itemsHTML(pg, pg.items)}<span class="pnum" style="${pg.side==='L'?'left:3cqw':'right:3cqw'}">${pg.n}</span>${badge}</div>`;
+}
+function units(){
+  const P = S.book.pages;
+  if(!S.spread) return P.map(p => [p]);
+  const u=[[null,P[0]]]; for(let i=1;i<P.length;i+=2) u.push([P[i], P[i+1]||null]); return u;
+}
+function renderTrack(){
+  $('#track').innerHTML = units().map((u,i) => `<div class="slide" data-i="${i}"><div class="sp${u.length===1?' single':''}">${u.map(pageHTML).join('')}</div></div>`).join('');
+}
+function refreshBadges(){ // cheap update of the current slide only
+  const el = $('#track').children[S.idx]; if(!el) return;
+  el.querySelector('.sp').innerHTML = units()[S.idx].map(pageHTML).join('');
+}
+const currentPages = () => units()[S.idx].filter(Boolean);
+const idxOf = n => S.spread ? (n===1?0:Math.floor(n/2)) : n-1;
+function go(i, smooth=true){
+  const U = units(); S.idx = Math.max(0, Math.min(U.length-1, i));
+  const el = $('#track').children[S.idx];
+  if(el) $('#track').scrollTo({left: el.offsetLeft - $('#track').offsetLeft, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth':'auto'});
+  afterMove();
+}
+function sectionOf(pg){ return pg.chapter || 'Opening pages'; }
+function monthOf(name){ const op = S.book.pages.find(p=>p.tpl==='opener' && p.chapter===name); if(!op) return ''; const t = op.items.filter(i=>i.k==='t').map(i=>i.t); const num = t.find(x=>/^\d{1,2}$/.test(x)); const my = t.find(x=>/^[A-Z][a-z]+ \d{4}$/.test(x)); return (num?`Month ${num}`:'') + (my?` · ${my}`:''); }
+function afterMove(){
+  const ps = currentPages(); const first = ps[0];
+  $('#secName').textContent = sectionOf(first);
+  $('#sub').textContent = (ps.length>1 ? `Pages ${ps[0].n}–${ps[1].n}` : `Page ${first.n}`) + ` of ${S.book.pages.length} · tap for sections`;
+  history.replaceState(null,'','#p'+first.n);
+  if(S.moved) $('#hint').hidden = true; S.moved = true;
+  local.set('robbie-at', first.n);
+  renderPanel(); updateProgress();
+  window.scrollTo({top:0, behavior:'auto'});
+}
+function updateProgress(){
+  const P = S.book.pages, done = P.filter(p=>myMark(p.id)).length;
+  $('#progBar').style.width = (done/P.length*100)+'%';
+  const left = P.length - done;
+  $('#leftCount').textContent = left ? `${done} of ${P.length} marked · ${left} to go` : `All ${P.length} pages marked. Thank you!`;
+}
+
+// ------------------------------------------------------------ panel under the page
+function notesFor(pid){ return S.notes.filter(n => n.pageId===pid).sort((a,b)=>(a.ts||0)-(b.ts||0)); }
+function kindLabel(n){ return {note:'Note',photo:'Photo note',swap:'Photo choice',caption:'Caption',answer:'Answer'}[n.kind]||'Note'; }
+function renderPanel(){
+  const ps = currentPages();
+  $('#panel').innerHTML = ps.map(pg => {
+    const mark = myMark(pg.id);
+    const others = Object.values(S.marks).filter(m=>m.pageId===pg.id && m.by!==S.who).map(m=>`${esc(m.by)}: ${esc(MARK[m.mark]?.[1]||m.mark)}`).join(' · ');
+    const photos = pg.items.filter(i=>i.k==='p'&&i.key); const miss = pg.items.filter(i=>i.k==='p'&&!i.key);
+    const altCount = Object.values(pg.alts||{}).reduce((a,b)=>a+b.length,0);
+    const thumbs = photos.map(it => { const key=S.swaps[pg.id+'|'+it.s]||it.key; return `<button data-act="photo" data-page="${esc(pg.id)}" data-slot="${it.s}" aria-label="Photo ${it.s+1}"><img alt="" loading="lazy" src="${esc(url(key))}"></button>`}).join('');
+    const qs = (pg.q||[]).map((q,i) => { const ans = S.notes.filter(n=>n.pageId===pg.id&&n.kind==='answer'&&n.qi===i).pop();
+      return `<div class="q"><p>${esc(q)}</p><div class="row"><input type="text" data-q="${i}" data-page="${esc(pg.id)}" placeholder="Type or dictate an answer" value="${esc(ans?.text||'')}"><button class="btn ghost" data-act="answer" data-page="${esc(pg.id)}" data-q="${i}">Save</button></div>${ans?`<p class="muted" style="margin:4px 0 0">Answered by ${esc(ans.by)}</p>`:''}</div>`}).join('');
+    const th = notesFor(pg.id).filter(n=>n.kind!=='answer').map(n => `<div class="note"><div class="meta">${esc(n.by||'')} · ${esc(kindLabel(n))} · ${new Date(n.ts||Date.now()).toLocaleDateString(undefined,{month:'short',day:'numeric'})} ${n.status==='done'?'<span class="status">Done</span>':''}</div><div>${esc(n.text||'')}</div>${n.reply?`<div class="reply">${esc(n.reply)}</div>`:''}</div>`).join('');
+    const openNote = mark==='change';
+    return `<section aria-label="Page ${pg.n}">
+      <div class="card">
+        <h3>Page ${pg.n} · ${esc(sectionOf(pg))}</h3>
+        <div class="marks" role="group" aria-label="Your verdict on page ${pg.n}">
+          ${Object.entries(MARK).map(([v,[ic,lb]])=>`<button class="mark" data-act="mark" data-v="${v}" data-page="${esc(pg.id)}" aria-pressed="${mark===v}"><span>${ic}</span>${lb}</button>`).join('')}
+        </div>
+        ${others?`<div class="others">${others}</div>`:''}
+      </div>
+      <div class="card" id="nc-${esc(pg.id)}" ${openNote||th?'':'data-collapsed'}>
+        <h3>${openNote?'What should change?':'Note for this page'}</h3>
+        <textarea id="nt-${esc(pg.id)}" placeholder="Move this, bigger please, wrong date, a memory to add… (tap the keyboard mic to talk)"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" data-act="note" data-page="${esc(pg.id)}">Save note</button></div>
+        ${th?`<div style="margin-top:10px">${th}</div>`:''}
+      </div>
+      ${(pg.caption||pg.dateline)?`<div class="card"><h3>Caption</h3>${pg.dateline?`<p class="dl">${esc(pg.dateline)}</p>`:''}<p class="cap">${esc(pg.caption)}</p>
+        <details style="margin-top:8px"><summary>Suggest different words</summary><textarea id="cap-${esc(pg.id)}"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost" data-act="sendcap" data-page="${esc(pg.id)}">Send caption</button></div></details></div>`:''}
+      ${photos.length?`<div class="card"><h3>Photos on this page${altCount?` · ${altCount} other choice${altCount>1?'s':''}`:''}</h3><div class="thumbs">${thumbs}</div><p class="muted" style="margin:8px 0 0">Tap a photo to see it large, swap it, or leave a note on it.</p></div>`:''}
+      ${miss.length?`<div class="card"><h3>Photo needed</h3><p style="margin:0">${miss.map(m=>esc(String(m.missing||'').split('\n').slice(1).join(' '))).join('<br>')}. The dashed box holds its place until the photo arrives.</p></div>`:''}
+      ${qs?`<div class="card"><h3>Questions</h3>${qs}</div>`:''}
+    </section>`;
+  }).join('');
+  ps.forEach(pg => { const t=document.getElementById('cap-'+pg.id); if(t) t.value = pg.caption||''; });
+}
+
+// ------------------------------------------------------------ photo sheet
+function fmtWhen(w){ const d = new Date(String(w).replace(/^(\d{4}):(\d\d):(\d\d)/,'$1-$2-$3').replace(' ','T')); return isNaN(d)?w:d.toLocaleString(undefined,{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); }
+function openPhoto(pid, slot){
+  const pg = S.book.pages.find(p=>p.id===pid); const it = pg.items.find(i=>i.k==='p'&&i.s===slot); if(!it||!it.key) return;
+  const cur = S.swaps[pid+'|'+slot] || it.key; const ph = S.photos[cur]||{};
+  const alts = [it.key, ...((pg.alts||{})[String(slot)]||[])];
+  const opt = k => `<button data-act="swap" data-page="${esc(pid)}" data-slot="${slot}" data-key="${esc(k)}" aria-pressed="${k===cur}"><img alt="" loading="lazy" src="${esc(url(k))}">${k===it.key?'<span class="tag">in the book</span>':''}</button>`;
+  $('#photoSheet').innerHTML = `<div class="grab"></div><h2>Page ${pg.n} · photo ${slot+1}</h2>
+    <img class="big" alt="" src="${esc(url(cur))}">
+    <p class="muted">${esc(ph.desc||'')}${ph.when?' · '+esc(fmtWhen(ph.when)):''}</p>
+    ${alts.length>1?`<h3 class="muted" style="margin:14px 0 6px">Choose the photo for this spot</h3><div class="thumbs">${alts.map(opt).join('')}</div>`:''}
+    <h3 class="muted" style="margin:14px 0 6px">Note on this photo</h3>
+    <textarea id="pn" placeholder="Crop tighter, keep Leo in, use a different one…"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn" data-act="pnote" data-page="${esc(pid)}" data-slot="${slot}">Save note</button><button class="btn ghost" data-close>Done</button></div>`;
+  $('#dPhoto').classList.add('open');
+}
+
+// ------------------------------------------------------------ saving
+let tt; function toast(m){ const b=$('#toast'); b.textContent=m; b.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>b.classList.remove('on'),2600); }
+const queue = { get:()=>local.get('robbie-queue',[]), set:v=>local.set('robbie-queue',v) };
+async function flush(){
+  const q = queue.get(); if(!q.length) return; const left=[];
+  for(const job of q){ try{ await call(job.op, job.args); }catch(e){ if(e.status===401) return; left.push(job); } }
+  queue.set(left); if(!left.length) sync();
+}
+async function send(op, args, okMsg){
+  try{ await call(op, args); if(okMsg) toast(okMsg); return true; }
+  catch(e){ const q=queue.get(); q.push({op,args}); queue.set(q); toast('Saved on this phone; it will send when you are back online.'); return false; }
+}
+async function save(doc){
+  Object.assign(doc, {ts:Date.now(), by:S.who, status:'open'});
+  S.notes.push(doc); renderPanel();
+  await send('note', {doc}, 'Saved');
+}
+async function setMark(pid, v){
+  const pg = S.book.pages.find(p=>p.id===pid); const id = pid+'__'+S.who;
+  if(S.marks[id]?.mark===v) return;
+  const doc = {pageId:pid, page:pg.n, mark:v, by:S.who, ts:Date.now()};
+  S.marks[id] = doc; renderPanel(); refreshBadges(); updateProgress(); renderSections();
+  if(v==='change'){ const t=document.getElementById('nt-'+pid); if(t){ t.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(()=>t.focus(),350); } }
+  await send('mark', {id, doc}, v==='change' ? 'Marked. Tell us what to change below.' : 'Marked');
+}
+async function sync(){
+  try{ const j = await call('list'); S.notes = j.notes||[]; S.marks = j.marks||{}; renderPanel(); refreshBadges(); updateProgress(); }
+  catch(e){ if(e.status===401){ local.set('robbie-pass',null); location.reload(); } }
+}
+
+// ------------------------------------------------------------ sections
+function sections(){
+  const out=[]; for(const p of S.book.pages){ const n=sectionOf(p); let s=out[out.length-1]; if(!s||s.name!==n){ s={name:n, pages:[]}; out.push(s); } s.pages.push(p); } return out;
+}
+function ring(done,total){ const r=15, c=2*Math.PI*r, f=total?done/total:0;
+  return `<svg class="ring" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="${r}" fill="none" stroke="#ddd6ca" stroke-width="4"/>${f>0?`<circle cx="19" cy="19" r="${r}" fill="none" stroke="${f>=1?'#3f5446':'#7f9585'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 19 19)"/>`:''}${f>=1?'<path d="M13 19.5l4 4 8-9" fill="none" stroke="#3f5446" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`; }
+function renderSections(){
+  $('#secList').innerHTML = sections().map(s => { const done=s.pages.filter(p=>myMark(p.id)).length; const nn=s.pages.reduce((a,p)=>a+notesFor(p.id).length,0);
+    const first = s.pages.find(p=>!myMark(p.id)) || s.pages[0];
+    return `<button class="sec" data-act="gosec" data-n="${first.n}">${ring(done,s.pages.length)}<span class="nm"><b>${esc(s.name)}</b><small>${monthOf(s.name)?esc(monthOf(s.name))+' · ':''}pages ${s.pages[0].n}–${s.pages[s.pages.length-1].n} · ${done} of ${s.pages.length} marked${nn?` · ${nn} note${nn>1?'s':''}`:''}</small></span><span aria-hidden="true">›</span></button>`; }).join('');
+}
+
+// ------------------------------------------------------------ covers
+function renderCovers(){
+  const mine = S.marks['cover__'+S.who]?.mark; const picks = Object.values(S.marks).filter(m=>m.pageId==='cover');
+  $('#coverList').innerHTML = (S.book.covers||[]).map(c => { const who = picks.filter(m=>m.mark===c.id).map(m=>esc(m.by)).join(', ');
+    return `<div class="cv"><div class="pg" style="background:${esc(c.bg)}">${itemsHTML({id:c.id,side:'R'}, c.items)}</div>
+    <h3>${esc(c.name)}</h3><p>${esc(c.blurb)}</p>
+    <div class="row"><button class="btn${mine===c.id?'':' ghost'}" data-act="cover" data-v="${esc(c.id)}">${mine===c.id?'Your pick':'I like this one'}</button>${who?`<span class="muted">Picked by ${who}</span>`:''}</div></div>`; }).join('');
+}
+
+// ------------------------------------------------------------ events
+function closeAll(){ document.querySelectorAll('.drawer.open').forEach(d=>d.classList.remove('open')); }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act],[data-close],.fr[data-page]'); if(!b) return;
+  if(b.hasAttribute('data-close')){ closeAll(); return; }
+  if(b.classList.contains('fr')) return openPhoto(b.dataset.page, +b.dataset.slot);
+  const a = b.dataset.act, pid = b.dataset.page, pg = pid && S.book.pages.find(p=>p.id===pid);
+  if(a==='mark') return setMark(pid, b.dataset.v);
+  if(a==='gosec'){ closeAll(); return go(idxOf(+b.dataset.n), false); }
+  if(a==='covers'){ closeAll(); renderCovers(); $('#dCovers').classList.add('open'); return; }
+  if(a==='howto'){ closeAll(); $('#dHow').classList.add('open'); return; }
+  if(a==='cover'){ const id='cover__'+S.who; const doc={pageId:'cover',page:0,mark:b.dataset.v,by:S.who,ts:Date.now()}; S.marks[id]=doc; renderCovers(); return send('mark',{id,doc},'Cover pick saved'); }
+  if(a==='photo') return openPhoto(pid, +b.dataset.slot);
+  if(a==='note'){ const t=document.getElementById('nt-'+pid); if(!t.value.trim()) return t.focus(); b.disabled=true; await save({pageId:pid,page:pg.n,kind:'note',text:t.value.trim()}); b.disabled=false; return; }
+  if(a==='answer'){ const i=+b.dataset.q; const inp=document.querySelector(`input[data-q="${i}"][data-page="${CSS.escape(pid)}"]`); if(!inp.value.trim()) return inp.focus(); return save({pageId:pid,page:pg.n,kind:'answer',qi:i,q:pg.q[i],text:inp.value.trim()}); }
+  if(a==='sendcap'){ const t=document.getElementById('cap-'+pid); if(!t.value.trim()||t.value.trim()===(pg.caption||'').trim()) return toast('Change the words first, then send.'); return save({pageId:pid,page:pg.n,kind:'caption',text:t.value.trim()}); }
+  if(a==='swap'){ const k=b.dataset.key, slot=+b.dataset.slot, it=pg.items.find(i=>i.k==='p'&&i.s===slot); const key=pid+'|'+slot;
+    if(k===it.key) delete S.swaps[key]; else S.swaps[key]=k; local.set('robbie-swaps',S.swaps);
+    refreshBadges(); renderPanel(); openPhoto(pid, slot);
+    return save({pageId:pid,page:pg.n,kind:'swap',slot,photo:it.key,choice:k,text:k===it.key?`Keep the original photo in spot ${slot+1}`:`Use the other photo (${k}) in spot ${slot+1}`}); }
+  if(a==='pnote'){ const t=$('#pn'); if(!t.value.trim()) return t.focus(); const slot=+b.dataset.slot; const it=pg.items.find(i=>i.k==='p'&&i.s===slot);
+    await save({pageId:pid,page:pg.n,kind:'photo',slot,photo:S.swaps[pid+'|'+slot]||it.key,text:t.value.trim()}); t.value=''; return; }
+});
+$('#bPrev').onclick = () => go(S.idx-1);
+$('#bNext').onclick = () => go(S.idx+1);
+$('#bNextUn').onclick = () => {
+  const P = S.book.pages, cur = currentPages()[currentPages().length-1].n;
+  const nxt = P.find(p=>p.n>cur && !myMark(p.id)) || P.find(p=>!myMark(p.id));
+  if(!nxt) return toast('Every page is marked. Thank you!');
+  go(idxOf(nxt.n), false);
+};
+$('#bSec').onclick = () => { renderSections(); $('#dSec').classList.add('open'); };
+$('#bJump').onclick = () => { $('#jumpErr').textContent=''; $('#jumpIn').value=''; $('#dJump').classList.add('open'); setTimeout(()=>$('#jumpIn').focus(),60); };
+$('#jumpForm').onsubmit = e => { e.preventDefault(); const n=parseInt($('#jumpIn').value,10); const max=S.book.pages.length;
+  if(!(n>=1&&n<=max)){ $('#jumpErr').textContent=`Pick a page from 1 to ${max}.`; return; }
+  $('#jumpIn').blur(); closeAll(); go(idxOf(n), false); };
+$('#bSpread').onclick = () => { const n = currentPages()[0].n; S.spread=!S.spread; $('#bSpread').setAttribute('aria-pressed',S.spread); local.set('robbie-spread',S.spread); renderTrack(); go(idxOf(n), false); };
+document.addEventListener('keydown', e => { if(e.target.matches('input,textarea')) return; if(e.key==='ArrowRight') go(S.idx+1); if(e.key==='ArrowLeft') go(S.idx-1); if(e.key==='Escape') closeAll(); });
+let st; $('#track').addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const tr=$('#track'); const i=Math.round(tr.scrollLeft/tr.clientWidth); if(i!==S.idx){ S.idx=i; afterMove(); } }, 120); }, {passive:true});
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && S.book){ flush(); sync(); } });
+addEventListener('online', flush);
+
+// ------------------------------------------------------------ gate + boot
+let pick = local.get('robbie-who', null);
+function markWho(){ document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.n===(['Emily','Joe'].includes(pick)?pick:(pick?'other':'')))); $('#otherName').hidden = !(pick && !['Emily','Joe'].includes(pick)); if(!$('#otherName').hidden && pick!=='other') $('#otherName').value = pick; }
+$('#who').onclick = e => { const b=e.target.closest('button'); if(!b) return; pick=b.dataset.n; markWho(); if(pick==='other') setTimeout(()=>$('#otherName').focus(),30); };
+markWho();
+$('#gateForm').onsubmit = async e => {
+  e.preventDefault(); $('#err').textContent='';
+  let who = pick==='other' || (pick && !['Emily','Joe'].includes(pick)) ? $('#otherName').value.trim() : pick;
+  if(!who){ $('#err').textContent='Tap your name first.'; return; }
+  S.pass = $('#pass').value.trim(); $('#goBtn').disabled=true; $('#goBtn').textContent='Opening…';
+  try{ await boot(who); }
+  catch(err){ $('#err').textContent = err.status===401 ? 'That passcode isn’t right. Check with Joe.' : err.status===429 ? 'Too many tries. Wait an hour and try again.' : 'Could not reach the book. Check your connection and try again.'; }
+  $('#goBtn').disabled=false; $('#goBtn').textContent='Open the book';
+};
+async function boot(who){
+  const j = await call('book');
+  S.who = who; local.set('robbie-who', who); local.set('robbie-pass', S.pass);
+  S.book=j.book; S.photos=j.photos; S.urls=j.urls;
+  S.swaps = local.get('robbie-swaps',{}); S.spread = local.get('robbie-spread', matchMedia('(min-width: 900px)').matches);
+  $('#bSpread').setAttribute('aria-pressed',S.spread);
+  $('#gate').hidden = true; $('#app').hidden = false;
+  renderTrack();
+  const m = location.hash.match(/^#p(\d+)$/); const at = m ? +m[1] : local.get('robbie-at', 1);
+  go(idxOf(at), false);
+  await sync(); flush();
+  setInterval(()=>{ if(document.visibilityState==='visible') sync(); }, 30000);
+  if(!local.get('robbie-seen-howto', false)){ local.set('robbie-seen-howto', true); $('#dHow').classList.add('open'); }
+}
+const saved = local.get('robbie-pass', null);
+if(saved && pick && pick!=='other'){ S.pass = saved; boot(pick).catch(()=>{ $('#gate').hidden=false; }); }
+}
+</script>
+</body>
+</html>
